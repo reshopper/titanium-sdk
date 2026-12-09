@@ -1399,7 +1399,7 @@ extern void UIColorFlushCache(void);
 {
   // Handle user activities (Handoff, universal links, Spotlight)
   for (NSUserActivity *userActivity in connectionOptions.userActivities) {
-    if (userActivity.activityType == NSUserActivityTypeBrowsingWeb && userActivity.webpageURL != nil) {
+    if ([userActivity.activityType isEqualToString:NSUserActivityTypeBrowsingWeb] && userActivity.webpageURL != nil) {
       [self handleURLFromScene:userActivity.webpageURL source:nil];
     } else {
       [self dictionaryFromUserActivity:userActivity];
